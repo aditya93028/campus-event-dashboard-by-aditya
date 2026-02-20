@@ -1,0 +1,73 @@
+=<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Event Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Campus Event Dashboard</h1>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search events">
+        
+        <select id="filter">
+            <option value="all">All</option>
+            <option value="tech">Tech</option>
+            <option value="cultural">Cultural</option>
+            <option value="sports">Sports</option>
+        </select>
+
+        <select id="sort">
+            <option value="none">Sort</option>
+            <option value="asc">Date Asc</option>
+            <option value="desc">Date Desc</option>
+        </select>
+
+        <button id="themeToggle">Toggle Theme</button>
+        <button id="addEventBtn">Add Event</button>
+    </div>
+</header>
+
+<section class="stats">
+    <div>Total Events: <span id="totalCount">0</span></div>
+    <div>Upcoming Events: <span id="upcomingCount">0</span></div>
+</section>
+
+<main>
+    <div id="event-cards"></div>
+    <canvas id="eventChart"></canvas>
+</main>
+
+<div class="modal" id="eventModal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <div id="modalDetails"></div>
+    </div>
+</div>
+
+<div class="modal" id="formModal">
+    <div class="modal-content">
+        <span class="close" id="closeForm">&times;</span>
+        <form id="eventForm">
+            <input type="text" id="name" placeholder="Event Name" required>
+            <input type="date" id="date" required>
+            <input type="text" id="venue" placeholder="Venue" required>
+            <select id="type">
+                <option value="tech">Tech</option>
+                <option value="cultural">Cultural</option>
+                <option value="sports">Sports</option>
+            </select>
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
